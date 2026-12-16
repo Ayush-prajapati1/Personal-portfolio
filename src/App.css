@@ -320,7 +320,7 @@ h2 .spark {
   align-items: start;
 }
 .portrait {
-  max-width: 410px;
+  width: min(100%, 380px);
   margin-inline: auto;
   align-self: center;
 }
@@ -328,8 +328,7 @@ h2 .spark {
   width: 100%;
   height: auto;
   border-radius: 16px;
-  border: 1px solid #9990cf66;
-  box-shadow: 9px 9px #2a2551;
+  border: 1px solid var(--line);
 }
 figcaption {
   display: flex;
@@ -337,7 +336,7 @@ figcaption {
   gap: 6px;
   color: var(--muted);
   font-size: .92rem;
-  margin-top: 24px;
+  margin-top: 14px;
 }
 .about-copy p { margin-top: 1.2em; max-width: 64ch; font-size: 1.075rem; }
 .small-title {
@@ -426,6 +425,7 @@ textarea { min-height: 128px; }
 textarea::placeholder { color: #9399b6; }
 form > :nth-child(n + 3) { grid-column: 1/-1; }
 form p { font-size: .9rem; }
+form p a { text-decoration: underline; text-underline-offset: .2em; }
 form p:empty { display: none; }
 footer { border-top: 1px solid var(--line); padding-block: 28px; font-size: .93rem; color: var(--muted); }
 
@@ -488,7 +488,7 @@ footer { border-top: 1px solid var(--line); padding-block: 28px; font-size: .93r
   .stack { margin-block: 14px 18px; }
   .project-links .link { padding-block: 6px; }
   .about, .skills, .contact { grid-template-columns: 1fr; gap: 36px; }
-  .portrait { max-width: min(280px, 80%); margin: 0; }
+  .portrait { width: min(300px, 90%); }
   .about-copy p { font-size: 1rem; }
   .ratings { gap: 0; justify-content: space-between; }
   .ratings span { gap: 4px; font-size: .81rem; }

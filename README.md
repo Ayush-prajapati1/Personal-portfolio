@@ -29,4 +29,4 @@ VITE_EMAILJS_TEMPLATE_ID=
 VITE_EMAILJS_PUBLIC_KEY=
 ```
 
-The template receives `user_name`, `user_email` and `message`. Only use public client credentials here. Restart Vite or rebuild after changing the variables.
+The template receives `user_name`, `user_email` and `message` for the message body and `name` and `email` for the From Name and Reply To fields. If sending fails, the form keeps the visitor’s text and offers a draft in their email app. Only use public client credentials here. Restart Vite or rebuild after changing the variables.

@@ -7,6 +7,12 @@ const template = import.meta.env.VITE_EMAILJS_TEMPLATE_ID
 const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY
 const canSend = Boolean(service && template && publicKey)
 
+function draftLink({ user_name, user_email, message }) {
+  const subject = encodeURIComponent('Portfolio enquiry from ' + user_name)
+  const body = encodeURIComponent(message + '\n\n' + user_name + '\n' + user_email)
+  return 'mailto:' + email + '?subject=' + subject + '&body=' + body
+}
+
 export default function Contact() {
   const [sending, setSending] = useState(false)
   const [notice, setNotice] = useState('')
@@ -26,18 +32,19 @@ export default function Contact() {
     event.preventDefault()
     if (sending) return
     const form = event.currentTarget
-    const params = Object.fromEntries(new FormData(form))
-    for (const key of Object.keys(params)) params[key] = params[key].trim()
-    const { user_name, user_email, message } = params
-    if (!user_name || !message) {
+    const data = new FormData(form)
+    const user_name = data.get('user_name').trim()
+    const user_email = data.get('user_email').trim()
+    const message = data.get('message').trim()
+    if (!user_name || !user_email || !message) {
       setNotice('Please enter your name and a message.')
       return
     }
 
+    // The Contact Us template uses name/email in its headers and user_* in the body.
+    const params = { user_name, user_email, message, name: user_name, email: user_email }
     if (!canSend) {
-      const subject = encodeURIComponent('Portfolio enquiry from ' + user_name)
-      const body = encodeURIComponent(message + '\n\n' + user_name + '\n' + user_email)
-      window.location.href = 'mailto:' + email + '?subject=' + subject + '&body=' + body
+      window.location.href = draftLink(params)
       setNotice('Send the draft in your email app. If it didn’t open, copy my address and email me directly.')
       return
     }
@@ -50,7 +57,7 @@ export default function Contact() {
       form.reset()
       setNotice('Message sent. Thanks for reaching out!')
     } catch {
-      setNotice('I couldn’t receive your message. Please send it to ' + email + ' instead.')
+      setNotice(<>Delivery failed. Your message is still here. <a className="gold" href={draftLink(params)}>Open it in your email app</a> to send it directly.</>)
     } finally {
       setSending(false)
     }
@@ -74,10 +81,10 @@ export default function Contact() {
           <a className="link" href={profiles.linkedin} target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={17} /></a>
         </div>
       </div>
-      <form className="reveal" onSubmit={submit}>
-        <label>Name<input required name="user_name" autoComplete="name" maxLength={100} /></label>
-        <label>Email<input required type="email" name="user_email" autoComplete="email" maxLength={254} /></label>
-        <label>Message<textarea required name="message" maxLength={1500} rows={4} placeholder="Tell me about the role or project…" /></label>
+      <form className="reveal" onSubmit={submit} onInput={() => setNotice('')} aria-busy={sending}>
+        <label>Name<input required readOnly={sending} name="user_name" autoComplete="name" maxLength={100} /></label>
+        <label>Email<input required readOnly={sending} type="email" name="user_email" autoComplete="email" maxLength={254} /></label>
+        <label>Message<textarea required readOnly={sending} name="message" maxLength={1500} rows={4} placeholder="Tell me about the role or project…" /></label>
         <button className="button primary" type="submit" disabled={sending}>
           {sending ? 'Sending…' : canSend ? 'Send message' : 'Open email draft'} <Send size={17} />
         </button>

@@ -6,7 +6,7 @@ import { profiles, email, projects, skills } from './profile'
 import { Sky, Sound } from './Sky'
 import { useMusic } from './useMusic'
 import Contact from './Contact'
-import portrait from './assets/profile.jpeg'
+import portrait from './assets/ayush.webp'
 import covers from './assets/projects.webp'
 import toolkit from './assets/toolkit.webp'
 import './App.css'
@@ -176,7 +176,7 @@ function About() {
   return (
     <section id="about" className="wrap chapter about">
       <figure className="portrait reveal">
-        <img src={portrait} alt="Ayush" width="908" height="894" loading="lazy" />
+        <img src={portrait} alt="Ayush" width="1000" height="1250" loading="lazy" />
         <figcaption><MapPin size={16} /> Ghaziabad, India</figcaption>
       </figure>
       <div className="about-copy reveal">
