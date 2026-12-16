@@ -1,16 +1,32 @@
-# React + Vite
+# Ayush’s portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A single-page React and Vite portfolio with a pixel-art skyline. The illustrations and fonts are served locally. The music uses the Web Audio API and starts only when a visitor turns it on. The animations respect the device’s reduced-motion setting.
 
-Currently, two official plugins are available:
+[View the portfolio](https://ayush-prajapati1.github.io/Personal-portfolio/)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Deployment
 
-## React Compiler
+The [Publish portfolio workflow](.github/workflows/pages.yml) checks and builds each push to `main`, then publishes the contents of `dist/` to GitHub Pages. You can also run it manually from the Actions tab.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Local development
 
-## Expanding the ESLint configuration
+Use `npm ci` to install dependencies and `npm run dev` to start Vite. Run `npm run lint` for the code checks and `npm run build` to create the static site in `dist/`. Run `npm run preview` to check the production build locally.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Updating the site
+
+- Edit the projects, profile links, skills and email address in `src/profile.js`.
+- Edit the introduction, education and peak ratings in `src/App.jsx`.
+- Replace `public/Ayush-Resume.pdf` with the version intended for public download. The current copy omits the phone number.
+- The project covers use the top, middle and bottom thirds of `src/assets/projects.webp` in list order.
+
+## Contact form
+
+By default the form opens a draft in the visitor’s email app. For direct delivery through EmailJS, set these three public values as GitHub Actions repository variables for production or in a local `.env.local` file for development.
+
+```dotenv
+VITE_EMAILJS_SERVICE_ID=
+VITE_EMAILJS_TEMPLATE_ID=
+VITE_EMAILJS_PUBLIC_KEY=
+```
+
+The template receives `user_name`, `user_email` and `message`. Only use public client credentials here. Restart Vite or rebuild after changing the variables.
